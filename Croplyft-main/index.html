@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Croplyft - Digital Agri Hub</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Croplyft</h1>
+    <div id="userBadge" class="badge hidden"></div>
+    <button id="logoutBtn" class="ghost hidden">Logout</button>
+  </header>
+
+  <main>
+    <section id="loginSection" class="card">
+      <h2>Login with Aadhaar OTP</h2>
+      <div class="field-group">
+        <label>Login as</label>
+        <div class="pill-row">
+          <label class="pill"><input type="radio" name="role" value="farmer" checked> Farmer</label>
+          <label class="pill"><input type="radio" name="role" value="buyer"> Buyer</label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="aadhaarInput">Aadhaar Number</label>
+        <input id="aadhaarInput" maxlength="14" placeholder="XXXX-XXXX-1234" inputmode="numeric">
+        <small>We mask and only store a hashed reference.</small>
+      </div>
+
+      <div class="field-group consent">
+        <label><input type="checkbox" id="consentChk"> I agree to Aadhaar OTP authentication as per UIDAI guidelines</label>
+      </div>
+
+      <div class="field-group otp-row">
+        <button id="sendOtpBtn" class="primary">Send OTP</button>
+        <span id="otpStatus" class="hint"></span>
+      </div>
+
+      <div class="field-group">
+        <label for="otpInput">Enter OTP</label>
+        <input id="otpInput" maxlength="6" inputmode="numeric" placeholder="6-digit OTP">
+        <div class="hint" id="otpTimer"></div>
+      </div>
+
+      <div class="field-group">
+        <button id="verifyOtpBtn" class="primary full">Verify & Continue</button>
+      </div>
+    </section>
+
+    <section id="onboardingSection" class="card hidden">
+      <h2>Complete Your Profile</h2>
+      <form id="farmerForm" class="hidden">
+        <div class="two-col">
+          <label>Name <input name="name" required></label>
+          <label>State <input name="state" required></label>
+          <label>District <input name="district" required></label>
+          <label>Village <input name="village" required></label>
+        </div>
+        <label>Crops grown (comma separated) <input name="crops" required></label>
+        <div class="two-col">
+          <label>Harvest month <input name="harvestMonth" required></label>
+          <label>Bank/UPI details <input name="upi" required></label>
+        </div>
+        <button class="primary full" type="submit">Save Farmer Profile</button>
+      </form>
+
+      <form id="buyerForm" class="hidden">
+        <div class="two-col">
+          <label>Business name <input name="businessName" required></label>
+          <label>Location <input name="location" required></label>
+        </div>
+        <label>Required crops (comma separated) <input name="requiredCrops" required></label>
+        <label>Purchase quantity preference <input name="quantity" required></label>
+        <button class="primary full" type="submit">Save Buyer Profile</button>
+      </form>
+    </section>
+
+    <section id="dashboardSection" class="hidden">
+      <div class="tabs">
+        <button data-tab="farmerDash" class="tab-btn active">Farmer</button>
+        <button data-tab="buyerDash" class="tab-btn">Buyer</button>
+        <button data-tab="adminDash" class="tab-btn">Admin</button>
+      </div>
+
+      <div id="farmerDash" class="tab-panel">
+        <div class="grid">
+          <article class="card">
+            <h3>Price Predictions</h3>
+            <div id="farmerPredictions"></div>
+          </article>
+          <article class="card">
+            <h3>Alerts</h3>
+            <div id="farmerAlerts"></div>
+          </article>
+          <article class="card">
+            <h3>Create Listing</h3>
+            <form id="listingForm">
+              <label>Crop <input name="crop" required></label>
+              <div class="two-col">
+                <label>Quantity (kg) <input name="quantity" required></label>
+                <label>Expected price (₹/kg) <input name="price" required></label>
+              </div>
+              <label>Quality grade <input name="quality" placeholder="A/B/C"></label>
+              <label>Location <input name="location" required></label>
+              <label>Selling mode
+                <select name="mode">
+                  <option value="direct">Direct sale</option>
+                  <option value="auction">Auction</option>
+                  <option value="msp">MSP</option>
+                </select>
+              </label>
+              <button class="primary full" type="submit">Publish Listing</button>
+            </form>
+          </article>
+        </div>
+        <article class="card">
+          <h3>Your Listings</h3>
+          <div id="farmerListings"></div>
+        </article>
+      </div>
+
+      <div id="buyerDash" class="tab-panel hidden">
+        <article class="card">
+          <h3>Browse Listings</h3>
+          <div class="filters">
+            <input id="filterCrop" placeholder="Filter by crop">
+            <input id="filterLocation" placeholder="Filter by location">
+            <button id="applyFilters" class="ghost">Filter</button>
+          </div>
+          <div id="listingResults"></div>
+        </article>
+        <article class="card">
+          <h3>Demand & Alerts</h3>
+          <div id="buyerAlerts"></div>
+        </article>
+      </div>
+
+      <div id="adminDash" class="tab-panel hidden">
+        <article class="card">
+          <h3>System Overview</h3>
+          <ul id="adminStats"></ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Mock Aadhaar OTP. No real UIDAI calls. Data stored locally.</span>
+  </footer>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
